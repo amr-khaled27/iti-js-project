@@ -7,10 +7,16 @@
   --primary: #2563eb;
   --primary-hover: #1d4ed8;
   --primary-tint: #eff6ff;
+  --primary-tint-hover: #dbeafe;
+  --on-primary: #ffffff;
+  --on-primary-tint: #1d4ed8;
 
   --surface: #ffffff;
   --surface-page: #f8fafc;
+  --surface-subtle: #f1f5f9;
+  --outline: #cbd5e1;
   --outline-subtle: #e2e8f0;
+  --card: #d7d7d7;
 
   --text: #0f172a;
   --text-muted: #475569;
@@ -21,6 +27,7 @@
   --warning-text: #92400e;
   --error-bg: #fef2f2;
   --error-text: #991b1b;
+  --error: #dc2626;
 
   /* Spacing */
   --space-xs: 4px;
@@ -44,5 +51,26 @@
 
 body {
   font-family: var(--font-sans);
-  background-color: var(--surface);
+  background-color: var(--surface-page);
+  color: var(--text);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+.hidden {
+  display: none;
 }

@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Spline+Sans+Mono:wght@500&display=swap"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block"
+    />
+    <link rel="stylesheet" href="../css/normalize.css" />
+    <link rel="stylesheet" href="../css/global.css" />
+    <link rel="stylesheet" href="../css/auth.css" />
+    <title>Auth Entry — Nile &amp; Paper</title>
+  </head>
+  <body>
+    <section>
+      <div id="brand-header">
+        <div class="brand-logo">
+          <span class="material-symbols-outlined" aria-hidden="true"
+            >menu_book</span
+          >
+        </div>
+        <div class="brand-copy">
+          <span class="brand-name">Nile &amp; Paper</span>
+          <span class="brand-tagline">Stationery &amp; Gifts · EGP Store</span>
+        </div>
+      </div>
+
+      <div id="main-card">
+        <div id="switch" role="tablist" aria-label="Authentication mode">
+          <button
+            id="tab-signin"
+            class="active"
+            type="button"
+            role="tab"
+            aria-selected="true"
+            aria-controls="panel-signin"
+          >
+            Sign In
+          </button>
+          <button
+            id="tab-register"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="panel-register"
+          >
+            Register
+          </button>
+        </div>
+
+        <div id="auth-banner" class="hidden" role="status">
+          <span class="material-symbols-outlined banner-icon" aria-hidden="true"
+            >check_circle</span
+          >
+          <span id="auth-banner-text"></span>
+        </div>
+
+        <section
+          id="panel-signin"
+          class="panel"
+          role="tabpanel"
+          aria-labelledby="tab-signin"
+        >
+          <header class="panel-header">
+            <h1>Welcome back</h1>
+            <p>
+              Sign in with your registered email and the shared practice code.
+              No password required.
+            </p>
+          </header>
+
+          <form id="signin-form" novalidate>
+            <label class="field">
+              <span class="field-label">Registered Email</span>
+              <span class="input-wrap has-icon">
+                <span
+                  class="material-symbols-outlined input-icon"
+                  aria-hidden="true"
+                  >mail</span
+                >
+                <input
+                  id="signin-email"
+                  type="email"
+                  placeholder="you@example.eg"
+                  inputmode="email"
+                  aria-describedby="signin-email-error"
+                />
+              </span>
+              <span
+                id="signin-email-error"
+                class="field-error hidden"
+                role="alert"
+              ></span>
+            </label>
+
+            <label class="field">
+              <span class="field-label">Practice Code</span>
+              <input
+                id="signin-code"
+                class="input-mono"
+                type="text"
+                placeholder="e.g. TEST10"
+                aria-describedby="signin-code-hint signin-code-error"
+              />
+              <span
+                id="signin-code-error"
+                class="field-error hidden"
+                role="alert"
+              ></span>
+            </label>
+
+            <button class="btn-primary" type="submit">Sign In</button>
+          </form>
+        </section>
+
+        <section
+          id="panel-register"
+          class="panel hidden"
+          role="tabpanel"
+          aria-labelledby="tab-register"
+        >
+          <header class="panel-header">
+            <h1>Create customer account</h1>
+            <p>
+              Register with your name and email to save wishlists and place
+              orders in EGP.
+            </p>
+          </header>
+
+          <form id="register-form" novalidate>
+            <label class="field">
+              <span class="field-label">Display Name</span>
+              <input
+                id="reg-name"
+                type="text"
+                placeholder="e.g. Karim El-Sayed"
+                aria-describedby="reg-name-hint reg-name-error"
+              />
+              <span id="reg-name-hint" class="field-hint"
+                >Between 2 and 40 characters.</span
+              >
+              <span
+                id="reg-name-error"
+                class="field-error hidden"
+                role="alert"
+              ></span>
+            </label>
+
+            <label class="field">
+              <span class="field-label">Email Address</span>
+              <span class="input-wrap has-icon">
+                <span
+                  class="material-symbols-outlined input-icon"
+                  aria-hidden="true"
+                  >mail</span
+                >
+                <input
+                  id="reg-email"
+                  type="email"
+                  placeholder="karim@example.eg"
+                  inputmode="email"
+                  aria-describedby="reg-email-error"
+                />
+              </span>
+              <span
+                id="reg-email-error"
+                class="field-error hidden"
+                role="alert"
+              ></span>
+            </label>
+
+            <button class="btn-primary" type="submit">Create Account</button>
+          </form>
+        </section>
+      </div>
+
+      <p id="auth-footer">
+        Visitors have no access to private customer orders or admin tools until
+        signed in.
+      </p>
+    </section>
+  </body>
+</html>
