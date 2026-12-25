@@ -51,7 +51,6 @@
             role="tab"
             aria-selected="false"
             aria-controls="panel-register"
-            value="1"
           >
             Register
           </button>
@@ -90,7 +89,7 @@
                 <input
                   id="signin-email"
                   type="email"
-                  placeholder="you@example.eg"
+                  placeholder="you@example.com"
                   inputmode="email"
                   aria-describedby="signin-email-error"
                 />
@@ -108,7 +107,7 @@
                 id="signin-code"
                 class="input-mono"
                 type="text"
-                placeholder="e.g. TEST10"
+                placeholder="e.g. CODE10"
                 aria-describedby="signin-code-hint signin-code-error"
               />
               <span
@@ -145,9 +144,6 @@
                 placeholder="e.g. Karim El-Sayed"
                 aria-describedby="reg-name-hint reg-name-error"
               />
-              <span id="reg-name-hint" class="field-hint"
-                >Between 2 and 40 characters.</span
-              >
               <span
                 id="reg-name-error"
                 class="field-error hidden"
@@ -166,7 +162,7 @@
                 <input
                   id="reg-email"
                   type="email"
-                  placeholder="karim@example.eg"
+                  placeholder="you@example.com"
                   inputmode="email"
                   aria-describedby="reg-email-error"
                 />
@@ -189,6 +185,6 @@
       </p>
     </section>
 
-    <script src="../js/auth.js"></script>
+    <script type="module" src="../js/auth.js"></script>
   </body>
 </html>
