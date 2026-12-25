@@ -7,7 +7,12 @@ function init() {
     localStorage.setItem(
       "Users",
       JSON.stringify([
-        { name: "admin", email: "admin@email.com", role: "admin" },
+        {
+          id: crypto.randomUUID(),
+          name: "admin",
+          email: "admin@email.com",
+          role: "admin",
+        },
       ]),
     );
   }
@@ -29,7 +34,7 @@ function addUser({ name, email }) {
       throw { target: "email-warning-error", text: "Email already exists" };
   });
 
-  users.push({ name, email, role: "user" });
+  users.push({ id: crypto.randomUUID(), name, email, role: "user" });
 
   localStorage.setItem("Users", JSON.stringify(users));
 
