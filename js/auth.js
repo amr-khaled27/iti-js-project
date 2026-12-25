@@ -132,7 +132,6 @@ switchButtons.forEach((button) => {
       const userData = validateSigninForm();
       const res = signIn({ email: userData.email });
 
-      console.log(res.currentUser);
       if (res.success) {
         saveUserCookie(res.currentUser);
       }
