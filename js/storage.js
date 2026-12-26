@@ -1,4 +1,4 @@
-import { getCurrentUser, clearCookie } from "./cookie.js";
+import { getCurrentUser, clearCookie, currentUserId } from "./cookie.js";
 
 function init() {
   const storedUsers = localStorage.getItem("Users");
@@ -19,6 +19,10 @@ function init() {
   const user = getCurrentUser();
 
   console.log(user);
+
+  const id = currentUserId();
+
+  console.log(id);
 }
 
 function getAllUsers() {
