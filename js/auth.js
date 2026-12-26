@@ -1,6 +1,44 @@
 import { addUser, signIn } from "./storage.js";
 import { saveUserCookie } from "./cookie.js";
 
+// error management
+
+const errorFieldIds = [
+  "signin-email-error",
+  "signin-code-error",
+  "reg-name-error",
+  "reg-email-error",
+];
+
+function displayErrors(errorList) {
+  errorFieldIds.forEach((id) => {
+    const field = document.getElementById(id);
+    if (!field) return;
+    field.textContent = "";
+    field.classList.add("hidden");
+  });
+
+  const errors = Array.isArray(errorList)
+    ? errorList
+    : errorList
+      ? [errorList]
+      : [];
+
+  errors.forEach((error) => {
+    if (!error || !error.target) return;
+    const field = document.getElementById(error.target);
+    if (!field) return;
+    field.textContent = error.text || "";
+    field.classList.remove("hidden");
+  });
+}
+
+function showBanner(text) {
+  const banner = document.getElementById("auth-banner");
+  document.getElementById("auth-banner-text").textContent = text;
+  banner.classList.remove("hidden");
+}
+
 // tab switching logic
 
 let showing = 0;
@@ -15,6 +53,10 @@ function activateSignInPanel() {
     registerPanel.classList.add("hidden");
     switchButtons[0].classList.add("active");
     switchButtons[1].classList.remove("active");
+    switchButtons[0].setAttribute("aria-selected", "true");
+    switchButtons[1].setAttribute("aria-selected", "false");
+    document.getElementById("auth-banner").classList.add("hidden");
+    displayErrors([]);
     showing = 0;
   }
 }
@@ -25,6 +67,10 @@ function activateRegisterPanel() {
     registerPanel.classList.remove("hidden");
     switchButtons[0].classList.remove("active");
     switchButtons[1].classList.add("active");
+    switchButtons[0].setAttribute("aria-selected", "false");
+    switchButtons[1].setAttribute("aria-selected", "true");
+    document.getElementById("auth-banner").classList.add("hidden");
+    displayErrors([]);
     showing = 1;
   }
 }
@@ -78,10 +124,14 @@ switchButtons.forEach((button) => {
       const userData = validateRegisterForm();
       const res = addUser(userData);
       if (res.success) {
+        displayErrors([]);
         activateSignInPanel();
+        showBanner(
+          `Account created for ${res.user.name}. Sign in with your practice code.`,
+        );
       }
     } catch (error) {
-      console.log(error);
+      displayErrors(error);
     }
   };
 })();
@@ -133,10 +183,14 @@ switchButtons.forEach((button) => {
       const res = signIn({ email: userData.email });
 
       if (res.success) {
+        displayErrors([]);
         saveUserCookie(res.currentUser);
+        showBanner(
+          `Signed in as ${res.currentUser.name} (${res.currentUser.role}).`,
+        );
       }
     } catch (error) {
-      console.log(error);
+      displayErrors(error);
     }
   };
 })();

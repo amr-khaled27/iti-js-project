@@ -31,7 +31,7 @@ function addUser({ name, email }) {
 
   users.forEach((user) => {
     if (user.email === email)
-      throw { target: "email-warning-error", text: "Email already exists" };
+      throw { target: "reg-email-error", text: "Email already exists" };
   });
 
   users.push({ id: crypto.randomUUID(), name, email, role: "user" });
