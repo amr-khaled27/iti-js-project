@@ -24,8 +24,23 @@ function getCurrentUser() {
   return JSON.parse(user);
 }
 
+function currentUserId() {
+  const { user } = parseCookies(document.cookie);
+
+  if (!user) return null;
+
+  const userObj = JSON.parse(user);
+  return userObj.id;
+}
+
 function clearCookie(name) {
   document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; SameSite=Lax`;
 }
 
-export { parseCookies, saveUserCookie, getCurrentUser, clearCookie };
+export {
+  parseCookies,
+  saveUserCookie,
+  getCurrentUser,
+  currentUserId,
+  clearCookie,
+};

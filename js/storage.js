@@ -1,4 +1,4 @@
-import { getCurrentUser, clearCookie } from "./cookie.js";
+import { getCurrentUser, clearCookie, currentUserId } from "./cookie.js";
 
 function init() {
   const storedUsers = localStorage.getItem("Users");
@@ -19,6 +19,10 @@ function init() {
   const user = getCurrentUser();
 
   console.log(user);
+
+  const id = currentUserId();
+
+  console.log(id);
 }
 
 function getAllUsers() {
@@ -31,7 +35,7 @@ function addUser({ name, email }) {
 
   users.forEach((user) => {
     if (user.email === email)
-      throw { target: "email-warning-error", text: "Email already exists" };
+      throw { target: "reg-email-error", text: "Email already exists" };
   });
 
   users.push({ id: crypto.randomUUID(), name, email, role: "user" });
