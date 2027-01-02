@@ -185,9 +185,7 @@ switchButtons.forEach((button) => {
       if (res.success) {
         displayErrors([]);
         saveUserCookie(res.currentUser);
-        showBanner(
-          `Signed in as ${res.currentUser.name} (${res.currentUser.role}).`,
-        );
+        window.location.href = "./shop.html";
       }
     } catch (error) {
       displayErrors(error);
