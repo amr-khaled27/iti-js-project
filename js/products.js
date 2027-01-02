@@ -1,6 +1,6 @@
 import { ensureAdminStore, readAdminStore, updateAdminStore } from "./admin-store.js";
+import { getProductById } from "./cart.js";
 import { removeProductFromCustomerData } from "./customer-data.js";
-import { getProductById } from "./product-store.js";
 
 const productRows = document.getElementById("product-rows");
 const productForm = document.getElementById("product-form");
