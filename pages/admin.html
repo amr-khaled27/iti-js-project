@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Spline+Sans+Mono:wght@500&display=swap" />
+  <link rel="stylesheet" href="../css/normalize.css" />
+  <link rel="stylesheet" href="../css/global.css" />
+  <link rel="stylesheet" href="../css/admin.css" />
+  <title>Admin Dashboard — Nile &amp; Paper</title>
+</head>
+
+<body>
+  <div class="admin-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div>
+        <div class="brand">
+          <span class="brand-icon material-symbols-outlined" aria-hidden="true">admin_panel_settings</span>
+          <div>
+            <strong>Nile &amp; Paper</strong>
+            <span>Admin Console</span>
+          </div>
+        </div>
+
+        <nav class="admin-nav" aria-label="Admin navigation">
+          <button type="button" disabled title="Orders will be connected with Person 4">
+            <span class="material-symbols-outlined" aria-hidden="true">receipt_long</span>
+            Orders
+          </button>
+          <a class="active" href="#products" aria-current="location">
+            <span class="material-symbols-outlined" aria-hidden="true">inventory_2</span>
+            Products
+          </a>
+          <a href="#categories">
+            <span class="material-symbols-outlined" aria-hidden="true">category</span>
+            Categories
+          </a>
+          <a href="#admins">
+            <span class="material-symbols-outlined" aria-hidden="true">group</span>
+            Admins
+          </a>
+        </nav>
+      </div>
+
+      <div class="session">
+        <div>
+          <span>Signed in as</span>
+          <strong id="session-name">Hoda Hassan</strong>
+        </div>
+        <button class="button" type="button" id="sign-out">
+          <span class="material-symbols-outlined" aria-hidden="true">logout</span>
+          Sign Out
+        </button>
+      </div>
+    </aside>
+
+    <main class="admin-content">
+      <!-- Products -->
+      <section id="products" aria-labelledby="products-heading">
+        <header class="section-header">
+          <div>
+            <h1 id="products-heading">Product Management</h1>
+            <!-- <p>Inspect all 7 product fields. Deletions are blocked if a product appears in any Pending order.</p> -->
+          </div>
+          <button class="button primary" type="button" id="add-product">
+            <span class="material-symbols-outlined" aria-hidden="true">add</span>
+            Add Product
+          </button>
+        </header>
+
+        <div class="table-wrap" role="region" aria-label="Product table" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">ID</th>
+                <th scope="col">Product &amp; Image Path</th>
+                <th scope="col">Category ID</th>
+                <th scope="col">Description</th>
+                <th scope="col">Price (EGP)</th>
+                <th scope="col">Stock</th>
+                <th scope="col">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="product-rows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <div class="panel-grid">
+        <!-- Categories -->
+        <section class="panel" id="categories" aria-labelledby="categories-heading">
+          <header class="section-header">
+            <div>
+              <h2 id="categories-heading">Categories</h2>
+              <!-- <p>Unique names (2–30 chars). Blocked from deletion while products use them.</p> -->
+            </div>
+            <button class="button primary" type="button" id="add-category">
+              <span class="material-symbols-outlined" aria-hidden="true">add</span>
+              Add
+            </button>
+          </header>
+
+          <ul class="record-list" id="category-rows">
+            <!-- Categories are rendered from localStorage by categories.js. -->
+          </ul>
+        </section>
+
+        <!-- Admins: account creation is connected by Person 1. -->
+        <section class="panel" id="admins" aria-labelledby="admins-heading">
+          <header class="section-header">
+            <div>
+              <h2 id="admins-heading">Administrators</h2>
+              <!-- <p>New administrators can sign in immediately with the shared practice code.</p> -->
+            </div>
+            <button class="button primary" type="button" id="add-admin">
+              <span class="material-symbols-outlined" aria-hidden="true">add</span>
+              Add Admin
+            </button>
+          </header>
+          <ul class="record-list" id="admin-rows">
+            <li>
+              <div><strong>Hoda Hassan</strong><span class="muted block">admin@nilepaper.eg</span></div>
+              <span class="badge active-session">Active Session</span>
+            </li>
+          </ul>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Product form -->
+  <dialog id="product-modal" aria-labelledby="product-modal-title">
+    <h2 id="product-modal-title">Add Product</h2>
+    <form id="product-form" class="modal-form">
+      <label>Product Name
+        <input name="name" type="text" minlength="2" maxlength="60" required />
+      </label>
+      <label>Choose Product Image
+        <input name="image" type="file" accept="image/*" />
+      </label>
+      <img id="product-image-preview" class="product-thumbnail" alt="Selected product image preview" hidden />
+      <small class="muted">Choose an image file up to 750 KB. The image is saved with this product in browser storage.</small>
+      <label>Category
+        <select name="categoryId" required>
+          <option value="">Choose category</option>
+        </select>
+      </label>
+      <label>Description
+        <textarea name="description" minlength="5" maxlength="250" required></textarea>
+      </label>
+      <div class="form-row">
+        <label>Price (EGP)
+          <input name="price" type="number" min="0.01" step="0.01" required />
+        </label>
+        <label>Stock Quantity
+          <input name="stock" type="number" min="0" step="1" required />
+        </label>
+      </div>
+      <p class="field-error" id="product-error" role="alert" hidden></p>
+      <div class="modal-actions">
+        <button class="button" type="button" data-close="product-modal">Cancel</button>
+        <button class="button primary" type="submit">Save Product</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Category form -->
+  <dialog id="category-modal" aria-labelledby="category-modal-title">
+    <h2 id="category-modal-title">Add Category</h2>
+    <form id="category-form" class="modal-form">
+      <label>Category Name
+        <input name="name" type="text" minlength="2" maxlength="30" required />
+      </label>
+      <p class="field-error" id="category-error" role="alert" hidden></p>
+      <div class="modal-actions">
+        <button class="button" type="button" data-close="category-modal">Cancel</button>
+        <button class="button primary" type="submit">Save Category</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="category-delete-modal" aria-labelledby="category-delete-title">
+    <h2 id="category-delete-title">Delete category?</h2>
+    <p id="category-delete-message"></p>
+    <div class="modal-actions">
+      <button class="button" type="button" data-close="category-delete-modal">Cancel</button>
+      <button class="button delete-confirm" type="button" id="confirm-category-delete">Delete category</button>
+    </div>
+  </dialog>
+
+  <!-- Delete confirmation -->
+  <dialog id="delete-modal" aria-labelledby="delete-title">
+    <h2 id="delete-title">Delete Product?</h2>
+    <p id="delete-message">This removes the product from carts and wishlists. Completed order history stays unchanged.
+    </p>
+    <div class="modal-actions">
+      <button class="button" type="button" data-close="delete-modal">Cancel</button>
+      <button class="button delete-confirm" type="button" id="confirm-delete">Delete</button>
+    </div>
+  </dialog>
+  <script type="module" src="../js/categories.js"></script>
+  <script type="module" src="../js/products.js"></script>
+</body>
+
+</html>
